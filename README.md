@@ -1,97 +1,207 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Habit Tracker
 
-# Getting Started
+A beautiful and intuitive React Native mobile application for tracking your daily habits. Build consistency, track your progress, and visualize your journey with calendar views and detailed statistics.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Features
 
-## Step 1: Start Metro
+- ✅ **Habit Management**: Create, edit, and delete habits with custom colors
+- 📅 **Calendar View**: Visualize your habit completion history with monthly calendar grids
+- 📊 **Statistics Dashboard**: Track your progress with:
+  - Current streak
+  - Longest streak
+  - Completion rate
+  - Total completions
+- 💾 **Local Storage**: All data is stored locally on your device using AsyncStorage
+- 🎨 **Modern UI**: Clean, intuitive interface with smooth navigation
+- 📱 **Cross-Platform**: Works on both iOS and Android
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Screenshots
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+The app features three main screens:
+- **Home Screen**: View and manage all your habits
+- **Calendar Screen**: See your completion history in a calendar format
+- **Stats Screen**: Analyze your progress with detailed statistics
 
-```sh
-# Using npm
+## Tech Stack
+
+- **React Native** 0.82.1
+- **React Navigation** - Bottom tab navigation
+- **AsyncStorage** - Local data persistence
+- **React Native Calendars** - Calendar visualization
+- **React Native Vector Icons** - Icon library
+- **React Native Gesture Handler** - Touch interactions
+- **React Native Reanimated** - Smooth animations
+
+## Prerequisites
+
+Before you begin, ensure you have the following installed:
+
+- **Node.js** >= 20
+- **npm** or **yarn**
+- **React Native development environment** set up:
+  - For iOS: Xcode and CocoaPods
+  - For Android: Android Studio and Android SDK
+- **Metro bundler** (comes with React Native)
+
+For detailed setup instructions, visit the [React Native Environment Setup Guide](https://reactnative.dev/docs/environment-setup).
+
+## Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd Habittracker
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   # or
+   yarn install
+   ```
+
+3. **Install iOS dependencies** (iOS only)
+   ```bash
+   cd ios
+   bundle install
+   bundle exec pod install
+   cd ..
+   ```
+
+## Running the App
+
+### Start Metro Bundler
+
+In the project root directory, run:
+
+```bash
 npm start
-
-# OR using Yarn
+# or
 yarn start
 ```
 
-## Step 2: Build and run your app
+### Run on Android
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+Open a new terminal and run:
 
-### Android
-
-```sh
-# Using npm
+```bash
 npm run android
-
-# OR using Yarn
+# or
 yarn android
 ```
 
-### iOS
+### Run on iOS
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+Open a new terminal and run:
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+```bash
 npm run ios
-
-# OR using Yarn
+# or
 yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+## Project Structure
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+```
+Habittracker/
+├── src/
+│   ├── components/          # Reusable UI components
+│   │   ├── AddHabitModal.js
+│   │   ├── CalendarView.js
+│   │   ├── HabitCard.js
+│   │   └── StatsCard.js
+│   ├── navigation/          # Navigation configuration
+│   │   └── AppNavigator.js
+│   ├── screens/            # Main app screens
+│   │   ├── HomeScreen.js
+│   │   ├── CalendarScreen.js
+│   │   └── StatsScreen.js
+│   └── utils/              # Utility functions
+│       ├── dateHelpers.js
+│       └── storage.js
+├── android/                # Android native code
+├── ios/                    # iOS native code
+├── App.js                  # Root component
+└── package.json
+```
 
-## Step 3: Modify your app
+## Usage
 
-Now that you have successfully run the app, let's make changes!
+### Adding a Habit
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+1. Tap the **+** button on the Home screen
+2. Enter a habit name
+3. Choose a color for your habit
+4. Tap "Add Habit"
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+### Tracking Habits
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+- **Mark as complete**: Tap the checkbox on a habit card
+- **Unmark**: Tap the checkbox again to remove the completion
+- **Delete habit**: Long press or use the delete button on a habit card
 
-## Congratulations! :tada:
+### Viewing Calendar
 
-You've successfully run and modified your React Native App. :partying_face:
+Navigate to the **Calendar** tab to see:
+- Monthly view of all your habits
+- Completion dots for each day you completed a habit
+- Navigate between months using arrow buttons
 
-### Now what?
+### Viewing Statistics
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+Navigate to the **Stats** tab to see:
+- Current streak (consecutive days)
+- Longest streak achieved
+- Overall completion rate percentage
+- Total number of completions
 
-# Troubleshooting
+## Development
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+### Available Scripts
 
-# Learn More
+- `npm start` - Start Metro bundler
+- `npm run android` - Run on Android
+- `npm run ios` - Run on iOS
+- `npm test` - Run tests
+- `npm run lint` - Run ESLint
 
-To learn more about React Native, take a look at the following resources:
+### Code Style
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+The project uses:
+- **ESLint** for code linting
+- **Prettier** for code formatting
+
+## Data Storage
+
+All habit data is stored locally on your device using `@react-native-async-storage/async-storage`. Your data persists between app sessions and is never sent to external servers.
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## License
+
+This project is private and proprietary.
+
+## Troubleshooting
+
+### Common Issues
+
+**Metro bundler won't start:**
+- Clear Metro cache: `npm start -- --reset-cache`
+
+**iOS build fails:**
+- Make sure CocoaPods are installed: `bundle exec pod install` in the `ios` directory
+- Clean build folder in Xcode: Product → Clean Build Folder
+
+**Android build fails:**
+- Clean gradle: `cd android && ./gradlew clean && cd ..`
+- Make sure Android SDK and build tools are properly installed
+
+For more troubleshooting help, visit the [React Native Troubleshooting Guide](https://reactnative.dev/docs/troubleshooting).
+
+## Learn More
+
+- [React Native Documentation](https://reactnative.dev/docs/getting-started)
+- [React Navigation Documentation](https://reactnavigation.org/)
+- [AsyncStorage Documentation](https://react-native-async-storage.github.io/async-storage/)
