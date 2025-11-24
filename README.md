@@ -99,32 +99,6 @@ npm run ios
 # or
 yarn ios
 ```
-
-## Project Structure
-
-```
-Habittracker/
-├── src/
-│   ├── components/          # Reusable UI components
-│   │   ├── AddHabitModal.js
-│   │   ├── CalendarView.js
-│   │   ├── HabitCard.js
-│   │   └── StatsCard.js
-│   ├── navigation/          # Navigation configuration
-│   │   └── AppNavigator.js
-│   ├── screens/            # Main app screens
-│   │   ├── HomeScreen.js
-│   │   ├── CalendarScreen.js
-│   │   └── StatsScreen.js
-│   └── utils/              # Utility functions
-│       ├── dateHelpers.js
-│       └── storage.js
-├── android/                # Android native code
-├── ios/                    # iOS native code
-├── App.js                  # Root component
-└── package.json
-```
-
 ## Usage
 
 ### Adding a Habit
